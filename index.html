@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <title>Bài tập Array - Loop</title>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+            --font-body: 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+            --font-mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace';
+            /* TEXT VARIABLES */
+            --text-2xs: 0.625rem;
+            --spacing-8xl: 90rem;
+            --leading-9: 36px;
+            /* rem pls */
+            --leading-7: 28px;
+            --leading-8: 32px;
+            --leading-6: 24px;
+            --leading-4: 16px;
+            --leading-none: 1px;
+            --leading-5: 20px;
+            --tracking-tighter: -0.8px;
+            --leading-heading-none: 60px;
+            --tracking-tight: -0.4px;
+            /* BORDER RADIUS VARIABLES */
+            --radius-0: 0px;
+            --radius-xxs: 2px;
+            --radius-xs: 4px;
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-base: 12px;
+            --radius-lg: 16px;
+            /* BORDER WIDTH VARIABLES */
+            --default-border-width: 1px;
+            /* TEXT COLORS VARIABLES */
+            /* main text color */
+            --color-body: var(--color-gray-600);
+            --color-body-subtle: var(--color-gray-500);
+            /* text heading colors */
+            --color-heading: var(--color-gray-900);
+            /* used for custom brand colors */
+            --color-fg-brand-subtle: var(--color-blue-200);
+            --color-fg-brand: var(--color-blue-700);
+            --color-fg-brand-strong: var(--color-blue-900);
+            /* used for status colors */
+            --color-fg-success: var(--color-emerald-700);
+            --color-fg-success-strong: var(--color-emerald-900);
+            --color-fg-danger: var(--color-rose-700);
+            --color-fg-danger-strong: var(--color-rose-900);
+            --color-fg-warning-subtle: var(--color-orange-600);
+            --color-fg-warning: var(--color-orange-900);
+            --color-fg-yellow: var(--color-yellow-400);
+            --color-fg-disabled: var(--color-gray-400);
+            --color-fg-purple: var(--color-purple-600);
+            --color-fg-cyan: var(--color-cyan-600);
+            --color-fg-indigo: var(--color-indigo-600);
+            --color-fg-pink: var(--color-pink-600);
+            --color-fg-lime: var(--color-lime-600);
+            /* BACKGROUND COLOR VARIABLES */
+            /* used for neutral colors */
+            --color-neutral-primary-soft: var(--color-white);
+            --color-neutral-primary: var(--color-white);
+            --color-neutral-primary-medium: var(--color-white);
+            --color-neutral-primary-strong: var(--color-white);
+            --color-neutral-secondary-soft: var(--color-gray-50);
+            --color-neutral-secondary: var(--color-gray-50);
+            --color-neutral-secondary-medium: var(--color-gray-50);
+            --color-neutral-secondary-strong: var(--color-gray-50);
+            --color-neutral-secondary-strongest: var(--color-gray-50);
+            --color-neutral-tertiary-soft: var(--color-gray-100);
+            --color-neutral-tertiary: var(--color-gray-100);
+            --color-neutral-tertiary-medium: var(--color-gray-100);
+            --color-neutral-quaternary: var(--color-gray-200);
+            --color-neutral-quaternary-medium: var(--color-gray-200);
+            --color-gray: var(--color-gray-300);
+            /* used for brand colors */
+            --color-brand-softer: var(--color-blue-50);
+            --color-brand-soft: var(--color-blue-100);
+            --color-brand: var(--color-blue-700);
+            --color-brand-medium: var(--color-blue-200);
+            --color-brand-strong: var(--color-blue-800);
+            /* used for status colors */
+            --color-success-soft: var(--color-emerald-50);
+            --color-success: var(--color-emerald-700);
+            --color-success-medium: var(--color-emerald-100);
+            --color-success-strong: var(--color-emerald-800);
+            --color-danger-soft: var(--color-rose-50);
+            --color-danger: var(--color-rose-700);
+            --color-danger-medium: var(--color-rose-100);
+            --color-danger-strong: var(--color-rose-800);
+            --color-warning-soft: var(--color-orange-50);
+            --color-warning: var(--color-orange-500);
+            --color-warning-medium: var(--color-orange-100);
+            --color-warning-strong: var(--color-orange-700);
+            --color-dark-soft: var(--color-gray-800);
+            --color-dark: var(--color-gray-800);
+            --color-dark-strong: var(--color-gray-900);
+            --color-disabled: var(--color-gray-100);
+            --color-purple: var(--color-purple-500);
+            --color-sky: var(--color-sky-500);
+            --color-teal: var(--color-teal-600);
+            --color-pink: var(--color-pink-600);
+            --color-cyan: var(--color-cyan-500);
+            --color-fuchsia: var(--color-fuchsia-600);
+            --color-indigo: var(--color-indigo-600);
+            --color-orange: var(--color-orange-400);
+            /* BORDER COLOR VARIABLES */
+            --color-buffer: var(--color-white);
+            --color-buffer-medium: var(--color-white);
+            --color-buffer-strong: var(--color-white);
+            --color-muted: var(--color-gray-50);
+            --color-light-subtle: var(--color-gray-100);
+            --color-light: var(--color-gray-100);
+            --color-light-medium: var(--color-gray-100);
+            --color-default-subtle: var(--color-gray-200);
+            --color-default: var(--color-gray-200);
+            --color-default-medium: var(--color-gray-200);
+            --color-default-strong: var(--color-gray-200);
+            /* used for status colors */
+            --color-success-subtle: var(--color-emerald-200);
+            --color-danger-subtle: var(--color-rose-200);
+            --color-warning-subtle: var(--color-orange-200);
+            --color-brand-subtle: var(--color-blue-200);
+            --color-brand-light: var(--color-blue-600);
+            --color-dark-subtle: var(--color-gray-800);
+            --color-dark-backdrop: var(--color-gray-950);
+            /* shiki variables */
+            --color-shiki-fg-brand: #79b8ff;
+            --color-shiki-fg-brand-subtle: #9ecbff;
+        }
+
+        .dark {
+            /* text color variables */
+            --color-body: var(--color-gray-400);
+            --color-body-subtle: var(--color-gray-400);
+            --color-heading: var(--color-white);
+            --color-fg-brand-subtle: var(--color-blue-200);
+            --color-fg-brand: var(--color-blue-500);
+            --color-fg-brand-strong: var(--color-blue-400);
+            --color-fg-success: var(--color-emerald-600);
+            --color-fg-success-strong: var(--color-emerald-300);
+            --color-fg-danger: var(--color-rose-500);
+            --color-fg-danger-strong: var(--color-rose-300);
+            --color-fg-warning-subtle: var(--color-orange-500);
+            --color-fg-warning: var(--color-orange-300);
+            --color-fg-yellow: var(--color-yellow-400);
+            --color-fg-disabled: var(--color-gray-600);
+            --color-fg-purple: var(--color-purple-500);
+            --color-fg-cyan: var(--color-cyan-500);
+            --color-fg-indigo: var(--color-indigo-500);
+            --color-fg-pink: var(--color-pink-500);
+            --color-fg-lime: var(--color-lime-500);
+            /* background color variables */
+            --color-neutral-primary-soft: var(--color-gray-900);
+            --color-neutral-primary: var(--color-gray-950);
+            --color-neutral-primary-medium: var(--color-gray-800);
+            --color-neutral-primary-strong: var(--color-gray-700);
+            --color-neutral-secondary-soft: var(--color-gray-900);
+            --color-neutral-secondary: var(--color-gray-950);
+            --color-neutral-secondary-medium: var(--color-gray-800);
+            --color-neutral-secondary-strong: var(--color-gray-700);
+            --color-neutral-secondary-strongest: var(--color-gray-600);
+            --color-neutral-tertiary-soft: var(--color-gray-900);
+            --color-neutral-tertiary: var(--color-gray-800);
+            --color-neutral-tertiary-medium: var(--color-gray-700);
+            --color-neutral-quaternary: var(--color-gray-700);
+            --color-neutral-quaternary-medium: var(--color-gray-600);
+            --color-gray: var(--color-gray-600);
+            --color-brand-softer: var(--color-blue-950);
+            --color-brand-soft: var(--color-blue-900);
+            --color-brand: var(--color-blue-600);
+            --color-brand-medium: var(--color-blue-900);
+            --color-brand-strong: var(--color-blue-700);
+            --color-success-soft: var(--color-emerald-950);
+            --color-success: var(--color-emerald-600);
+            --color-success-medium: var(--color-emerald-900);
+            --color-success-strong: var(--color-emerald-700);
+            --color-danger-soft: var(--color-rose-950);
+            --color-danger: var(--color-rose-700);
+            --color-danger-medium: var(--color-rose-900);
+            --color-danger-strong: var(--color-rose-800);
+            --color-warning-soft: var(--color-orange-950);
+            --color-warning: var(--color-orange-600);
+            --color-warning-medium: var(--color-orange-900);
+            --color-warning-strong: var(--color-orange-700);
+            --color-dark-soft: var(--color-gray-700);
+            --color-dark: var(--color-gray-800);
+            --color-dark-strong: var(--color-gray-700);
+            --color-disabled: var(--color-gray-800);
+            --color-purple: var(--color-purple-500);
+            --color-sky: var(--color-sky-500);
+            --color-teal: var(--color-teal-500);
+            --color-pink: var(--color-pink-500);
+            --color-cyan: var(--color-cyan-500);
+            --color-fuchsia: var(--color-fuchsia-500);
+            --color-indigo: var(--color-indigo-500);
+            --color-orange: var(--color-orange-400);
+            /* border color variables */
+            --color-buffer: var(--color-gray-950);
+            --color-buffer-medium: var(--color-gray-900);
+            --color-buffer-strong: var(--color-gray-800);
+            --color-muted: var(--color-gray-900);
+            --color-light-subtle: var(--color-gray-900);
+            --color-light: var(--color-gray-800);
+            --color-light-medium: var(--color-gray-700);
+            --color-default-subtle: var(--color-gray-900);
+            --color-default: var(--color-gray-800);
+            --color-default-medium: var(--color-gray-700);
+            --color-default-strong: var(--color-gray-600);
+            --color-success-subtle: var(--color-emerald-900);
+            --color-danger-subtle: var(--color-rose-900);
+            --color-warning-subtle: var(--color-orange-900);
+            --color-brand-subtle: var(--color-blue-900);
+            --color-brand-light: var(--color-blue-600);
+            --color-dark-subtle: var(--color-gray-700);
+            --color-dark-backdrop: var(--color-gray-950);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mb-4 border-b border-default mx-auto ">
+        <ul class="flex -mb-px text-sm font-medium text-center justify-center" id="default-tab"
+            data-tabs-toggle="#default-tab-content" role="tablist">
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base" id="bai1-tab" data-tabs-target="#bai1"
+                    type="button" role="tab" aria-controls="bai1" aria-selected="false">Tổng các số dương</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai2-tab" data-tabs-target="#bai2" type="button" role="tab" aria-controls="bai2"
+                    aria-selected="false">Đếm số dương</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai3-tab" data-tabs-target="#bai3" type="button" role="tab" aria-controls="bai3"
+                    aria-selected="false">Số nhỏ nhất trong mảng</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai4-tab" data-tabs-target="#bai4" type="button" role="tab" aria-controls="bai4"
+                    aria-selected="false">Số dương nhỏ nhất</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai5-tab" data-tabs-target="#bai5" type="button" role="tab" aria-controls="bai5"
+                    aria-selected="false">Tìm số chẵn cuối cùng</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai6-tab" data-tabs-target="#bai6" type="button" role="tab" aria-controls="bai6"
+                    aria-selected="false">Đổi vị trí</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai7-tab" data-tabs-target="#bai7" type="button" role="tab" aria-controls="bai7"
+                    aria-selected="false">Sắp xếp tăng dần</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai8-tab" data-tabs-target="#bai8" type="button" role="tab" aria-controls="bai8"
+                    aria-selected="false">Tìm số nguyên tố</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai9-tab" data-tabs-target="#bai9" type="button" role="tab" aria-controls="bai9"
+                    aria-selected="false">Tìm số nguyên</button>
+            </li>
+            <li role="presentation">
+                <button class="inline-block px-3 py-4 border-b-2 rounded-t-base hover:text-fg-brand hover:border-brand"
+                    id="bai10-tab" data-tabs-target="#bai10" type="button" role="tab" aria-controls="bai10"
+                    aria-selected="false">So sánh số dương và số âm</button>
+            </li>
+        </ul>
+    </div>
+    <div id="default-tab-content">
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai1" role="tabpanel"
+            aria-labelledby="bai1-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Tổng các số dương trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_1" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_1"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_1()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="tinhTongSoDuong()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Tính
+                        tổng số dương có trong mảng</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_1"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Tổng số dương có trong mảng: <span id="spanInfo_2"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai2" role="tabpanel"
+            aria-labelledby="bai2-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Đếm số dương trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_2" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_2"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_2()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="demSoDuong()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Đếm
+                        số dương</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_3"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p style="display: none;" id="pInfo_4" class="mt-6">Có <span id="spanInfo_4"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span> số dương
+                    trong mảng</p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai3" role="tabpanel"
+            aria-labelledby="bai3-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Số nhỏ nhất trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_3" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_3"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_3()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soNhoNhat()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Đếm
+                        số dương</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_5"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Số nhỏ nhất trong mảng: <span id="spanInfo_6"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai4" role="tabpanel"
+            aria-labelledby="bai4-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Số dương nhỏ nhất trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_4" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_4"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_4()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soDuongNhoNhat()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Tìm
+                        số dương nhỏ nhất</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_7"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Số dương nhỏ nhất trong mảng: <span id="spanInfo_8"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai5" role="tabpanel"
+            aria-labelledby="bai5-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Tìm số chẵn cuối cùng trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_5" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_5"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_5()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soChanCuoiCung()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Tìm
+                        số chẵn cuối cùng</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_9"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Số chẵn cuối cùng trong mảng: <span id="spanInfo_10"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai6" role="tabpanel"
+            aria-labelledby="bai6-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Đổi vị trí trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_6" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_6"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="mb-5">
+                    <label class="block mb-2.5 text-sm font-medium text-heading">Số cần đổi</label>
+                    <div class="flex">
+                        <input type="number" id="number_change_1"
+                            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full me-3 px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            required />
+                        <p class="flex items-center me-3"> và </p>
+                        <input type="number" id="number_change_2"
+                            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            required />
+
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_6()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="doiViTri()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Đổi
+                        vị trí</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_11"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Mảng đã thay đổi: <span id="spanInfo_12"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai7" role="tabpanel"
+            aria-labelledby="bai7-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Sắp xếp mảng theo thứ tự tăng dần</p>
+                <div class="mb-5">
+                    <label for="number_7" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_7"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_7()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="sapXepTangDan()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Sắp
+                        xếp tăng dần</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_13"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Mảng đã sắp xếp tăng dần: <span id="spanInfo_14"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai8" role="tabpanel"
+            aria-labelledby="bai8-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Tìm số nguyên tố trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_8" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_8"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_8()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soNguyenTo()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Tìm
+                        số nguyên tố</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_15"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Số nguyên tố trong mảng: <span id="spanInfo_16"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai9" role="tabpanel"
+            aria-labelledby="bai9-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">Tìm số nguyên trong mảng</p>
+                <div class="mb-5">
+                    <label for="number_9" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_9"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_9()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soNguyen()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Tìm
+                        số nguyên</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_17"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p class="mt-6">Số nguyên trong mảng: <span id="spanInfo_18"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+            </div>
+        </div>
+        <div class="hidden p-4 rounded-base bg-neutral-secondary-soft" id="bai10" role="tabpanel"
+            aria-labelledby="bai10-tab">
+            <div class="max-w-md mx-auto">
+                <p class="text-3xl text-body text-center font-bold mb-7">So sánh số dương và số âm</p>
+                <div class="mb-5">
+                    <label for="number_10" class="block mb-2.5 text-sm font-medium text-heading">Nhập số</label>
+                    <input type="number" id="number_10"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body appearance-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        required />
+                </div>
+                <div class="flex justify-center">
+                    <button onclick="themVaoMang_10()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">Thêm
+                        số vào mảng</button>
+                    <button onclick="soSanhSo()"
+                        class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs text-lg leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mx-auto">So
+                        sánh</button>
+                </div>
+                <p class="mt-6">Danh sách gồm: <span id="spanInfo_19"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span></p>
+                <p style="display:none;" id="divInfo_20" class="mt-6">Số dương <span id="spanInfo_20"
+                        class="text-red-500 font-bold shadow-xs text-lg"></span> số âm</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script src="./main.js"></script>
+</body>
+
+</html>
